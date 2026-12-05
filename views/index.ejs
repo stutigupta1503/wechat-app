@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h3>All Chats !</h3>    
+    <% for(let chat of chats) { %>
+        <div class="chatBox">
+            <p>From : <b><i><%= chat.from %></i></b></p>
+            <div class="msgBox">
+                <p> <%= chat.msg %> </p>
+            </div>
+            <p>Received by :<b><i> <%= chat.to %> </i></b></p>
+        </div>
+        <br>
+        <br>
+    <% } %> 
+</body>
+</html>
