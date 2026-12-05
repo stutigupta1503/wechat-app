@@ -5,6 +5,7 @@ const chatSchema = mongoose.Schema({
     to: {type: String, required: true},
     msg: {type: String, maxLength: 50},
     created_at: {type: Date, required: true},
+    // updated_at: {type: Date},
 });
 
 const Chat = new mongoose.model("Chat", chatSchema);

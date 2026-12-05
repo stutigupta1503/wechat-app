@@ -3,11 +3,13 @@ const app = express();
 const mongoose = require('mongoose');
 const path = require('path')
 const Chat = require('./models/chat.js')
+const methodOverride = require('method-override');
 
 app.set("views", path.join(__dirname, "views"))
 app.set("view engine", "ejs")
 app.use(express.static(path.join(__dirname, "public"))) // to use static files (like css, js files)
 app.use(express.urlencoded({extended: true})) // for parsing data coming with req.body
+app.use(methodOverride("_method"));
 
 main()
     .then(() => console.log("Connection successfull"))
@@ -35,7 +37,7 @@ app.get("/", (req, res) => {
 // Index Route
 app.get("/chats", async (req, res) => {
     let chats = await Chat.find();
-    console.log(chats);
+    // console.log(chats);
     res.render("index.ejs", {chats});
 })
 
@@ -53,7 +55,22 @@ app.post("/chats", (req, res) => {
     })
     newChat.save()
         .then(() => {console.log("Chat is saved")})
-        .catch((err) => {console.Console.log(err)});
+        .catch((err) => {console.log(err)});
+    res.redirect("/chats");
+})
+
+// Edit Route
+app.get("/chats/:id/edit", async (req, res) => {
+    let {id} = req.params;
+    let chat = await Chat.findById(id);
+    res.render("edit.ejs", {chat});
+})
+
+// Update Route
+app.put("/chats/:id", async (req, res) => {
+    let {id} = req.params;
+    let {msg: newMsg} = req.body;
+    await Chat.findByIdAndUpdate(id, {msg: newMsg}, {renValidators: true, new: true});
     res.redirect("/chats");
 })
 
