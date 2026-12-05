@@ -7,7 +7,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h3>All Chats !</h3>    
+    <h3>All Chats !</h3>  
+    <form method="GET" action="/chats/new">
+        <button>Create a new chat</button> 
+        <br>
+        <br>
+    </form> 
     <% for(let chat of chats) { %>
         <div class="chatBox">
             <p>From : <b><i><%= chat.from %></i></b></p>

@@ -6,7 +6,8 @@ const Chat = require('./models/chat.js')
 
 app.set("views", path.join(__dirname, "views"))
 app.set("view engine", "ejs")
-app.use(express.static(path.join(__dirname, "public")))
+app.use(express.static(path.join(__dirname, "public"))) // to use static files (like css, js files)
+app.use(express.urlencoded({extended: true})) // for parsing data coming with req.body
 
 main()
     .then(() => console.log("Connection successfull"))
@@ -17,8 +18,8 @@ async function main() {
 }
 
 // let Chat1 = new Chat({
-//     from: "Ritvi",
-//     to: "Stuti",
+//     from: "Stuti",
+//     to: "Ritvi",
 //     msg: "Hello, How are you?",
 //     created_at: new Date(),
 // });
@@ -36,6 +37,24 @@ app.get("/chats", async (req, res) => {
     let chats = await Chat.find();
     console.log(chats);
     res.render("index.ejs", {chats});
+})
+
+// New Chat Route
+app.get("/chats/new", (req, res) => {
+    res.render("new.ejs");
+})
+app.post("/chats", (req, res) => {
+    let {from, to, msg} = req.body;
+    let newChat = new Chat({
+        from: from,
+        to: to,
+        msg: msg,
+        created_at: new Date(),
+    })
+    newChat.save()
+        .then(() => {console.log("Chat is saved")})
+        .catch((err) => {console.Console.log(err)});
+    res.redirect("/chats");
 })
 
 app.listen('8080', () => {
