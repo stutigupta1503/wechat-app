@@ -1,11 +1,3 @@
-# Dependencies
 node_modules/
+init.js
 
-# Environment variables (MongoDB URIs, API keys, etc.)
-.env
-.env.*
-
-# Logs & OS junk files
-npm-debug.log*
-.DS_Store
-Thumbs.db
