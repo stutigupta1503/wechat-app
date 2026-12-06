@@ -70,7 +70,7 @@ app.get("/chats/:id/edit", async (req, res) => {
 app.put("/chats/:id", async (req, res) => {
     let {id} = req.params;
     let {msg: newMsg} = req.body;
-    await Chat.findByIdAndUpdate(id, {msg: newMsg}, {renValidators: true, new: true});
+    await Chat.findByIdAndUpdate(id, {msg: newMsg, updated_at: new Date()}, {renValidators: true, new: true});
     res.redirect("/chats");
 })
 

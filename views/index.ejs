@@ -23,6 +23,11 @@
             <hr>
             <p><%= chat.created_at.toString().split(" ")[4] %></p>
             <p><%= chat.created_at.toString().split(" ").slice(0,4).join(" ") %></p>
+            <% if(chat.updated_at) { %>
+                <p><small><i>Edited at:</i></small></p>
+                <p><%= chat.updated_at.toString().split(" ")[4] %></p>
+                <p><%= chat.updated_at.toString().split(" ").slice(0,4).join(" ") %></p>
+            <% } %>
             <form method="GET" action="/chats/<%=chat._id%>/edit">
                 <button>Edit</button>
             </form>
